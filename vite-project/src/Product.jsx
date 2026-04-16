@@ -29,7 +29,12 @@ export default function Product({product, setProduct, setCart, cart}){
 
 
     function addToCart(n){
-       
+        let productExist=cart.find((ele)=>{
+            return ele.id===n;
+        });
+
+        if(productExist)return;
+        
         let addProduct=product.find((ele)=>{
             return ele.id===n;
         });
